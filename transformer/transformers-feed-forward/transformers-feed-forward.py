@@ -5,5 +5,5 @@ def feed_forward(x: torch.Tensor, W1: torch.Tensor, b1: torch.Tensor,
     """
     Returns the position-wise feed-forward output with the shape and dtype of x.
     """
-    inner = (x@W1)+b1
-    return (torch.relu(inner)@W2)+b2
+    inner = torch.matmul(x,W1)+b1
+    return torch.matmul(torch.relu(inner),W2)+b2
