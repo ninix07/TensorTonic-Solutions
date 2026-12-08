@@ -81,6 +81,7 @@ If $P$ is a change-of-basis matrix, then $P^{-1}$ converts back to the original 
 ## Properties of the Inverse
 
 **Inverse of a product (order reverses!):**
+
 $$
 (AB)^{-1} = B^{-1} A^{-1}
 $$
@@ -88,6 +89,7 @@ $$
 This is analogous to the transpose rule. To undo $AB$, first undo $B$, then undo $A$.
 
 **Inverse of a transpose:**
+
 $$
 (A^T)^{-1} = (A^{-1})^T
 $$
@@ -95,11 +97,13 @@ $$
 You can transpose first then invert, or invert first then transpose.
 
 **Inverse of an inverse:**
+
 $$
 (A^{-1})^{-1} = A
 $$
 
 **Determinant of the inverse:**
+
 $$
 \det(A^{-1}) = \frac{1}{\det(A)}
 $$
@@ -111,6 +115,7 @@ $$
 **Diagonal matrices:**
 
 If $D = \text{diag}(d_1, d_2, \ldots, d_n)$, then:
+
 $$
 D^{-1} = \text{diag}(1/d_1, 1/d_2, \ldots, 1/d_n)
 $$
@@ -120,6 +125,7 @@ Just invert each diagonal element. Requires all $d_i \neq 0$.
 **Orthogonal matrices:**
 
 If $Q$ is orthogonal ($Q^T Q = I$), then:
+
 $$
 Q^{-1} = Q^T
 $$
