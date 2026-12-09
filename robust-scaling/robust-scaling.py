@@ -1,30 +1,32 @@
 import numpy as np
-def robust_scaling(values):
+def robust_scaling(values: list) -> list:
     """
-    Scale values using median and interquartile range.
+    Returns values centered by the median and scaled by the interquartile range.
     """
     # Write code here
-
-    if len(values)==0:
-        return []
-    if len(values) ==1 :
+   
+    sorted_values = sorted(values)
+    n = len(sorted_values)
+    if  n ==1 :
         return [0]
-    values= np.asarray(values)
-    sorted_arr = np.sort(values)
-    n = len(sorted_arr)
-    mid = n // 2
-    median = np.median(sorted_arr)
-    
+    median= np.median(sorted_values)
     if n % 2 == 0:
-        lower, upper = sorted_arr[:mid], sorted_arr[mid:]
+        lower = sorted_values[:n // 2]
+        upper = sorted_values[n // 2:]
     else:
-        lower, upper = sorted_arr[:mid], sorted_arr[mid+1:]
-    
-    q1, q3 = np.median(lower), np.median(upper)
-    
-    iqr = q3 - q1
-    denominator = np.where(iqr == 0, 1, iqr)
+        lower = sorted_values[:n // 2]
+        upper = sorted_values[n // 2 + 1:]
 
-    scaled_data = (values - median) / denominator
+    q1 = np.median(lower)
+    q3 = np.median(upper)
+    iqr = q3-q1
+
+    if iqr == 0:
+        return [ value - median for value in values]
+
+    return [ (value - median)/(iqr) for value in values]
+
     
-    return scaled_data.tolist()
+
+    
+    
