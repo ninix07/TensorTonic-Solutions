@@ -1,15 +1,14 @@
 import numpy as np
 
-def cosine_similarity(a, b):
+def cosine_similarity(a: list, b: list) -> float:
     """
-    Compute cosine similarity between two 1D NumPy arrays.
-    Returns: float in [-1, 1]
+    Returns the cosine similarity as a Python float.
     """
     # Write code here
-    a = np.asarray(a)
-    b = np.asarray(b)
-
-    dot_product = np.dot(a,b)
-    a_norm = np.linalg.norm(a) +1e-15
-    b_norm = np.linalg.norm(b) + 1e-15
-    return dot_product/ (a_norm *b_norm)    
+    a= np.asarray(a)
+    b= np.asarray(b)
+    norm_a = np.linalg.norm(a)
+    norm_b= np.linalg.norm(b)
+    if norm_a==0 or norm_b==0:
+        return 0
+    return np.dot(a,b)/ (norm_a * norm_b) 
