@@ -9,6 +9,6 @@ def cosine_similarity(a: list, b: list) -> float:
     b= np.asarray(b)
     norm_a = np.linalg.norm(a)
     norm_b= np.linalg.norm(b)
-    if norm_a==0 or norm_b==0:
-        return 0
-    return np.dot(a,b)/ (norm_a * norm_b) 
+    if norm_a and norm_b:
+        return np.dot(a,b)/ (norm_a * norm_b) 
+    return 0
