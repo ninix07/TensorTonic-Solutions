@@ -223,6 +223,7 @@ Verified machine learning implementations completed on [TensorTonic](https://www
 | Advance the Agent State |  | https://www.tensortonic.com/projects/react-agent/react-advance-state |
 | Dispatch a Tool Call |  | https://www.tensortonic.com/projects/react-agent/react-dispatch-tool |
 | Parse a ReAct Step |  | https://www.tensortonic.com/projects/react-agent/react-parse-step |
+| ReLU Activation Function | Implement AlexNet's elementwise ReLU activation, preserving positive values while setting negative values to zero. | https://www.tensortonic.com/research/alexnet/alexnet-relu |
 | BERT Pooler | Implement the BERT pooler by projecting the first token's hidden state through a dense layer and tanh activation. | https://www.tensortonic.com/research/bert/bert-pooler |
 | Forward Diffusion Process | Implement the DDPM forward diffusion process by mixing clean samples with Gaussian noise at a selected timestep. | https://www.tensortonic.com/research/ddpm/ddpm-forward |
 | DDPM Training Loss | Compute the DDPM training objective as mean squared error between sampled noise and the model's noise prediction. | https://www.tensortonic.com/research/ddpm/ddpm-loss |
