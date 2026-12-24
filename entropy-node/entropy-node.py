@@ -1,14 +1,12 @@
 import numpy as np
 
-def entropy_node(y):
+def entropy_node(y: list[int]) -> float:
     """
-    Compute entropy for a single node using stable logarithms.
+    Returns the Shannon entropy as a Python float.
     """
     # Write code here
-    y= np.asarray(y)
-    y_unique, y_counts = np.unique_counts(y)
-    num_class = len(y_unique)
-       
-    return - np.sum(y_counts *np.log2(y_counts/np.sum(y_counts))/np.sum(y_counts))
+    _,counts = np.unique(y,return_counts=True)
+    prob = counts/np.sum(counts)
+    return -np.sum(prob* np.log2(prob))
 
     
