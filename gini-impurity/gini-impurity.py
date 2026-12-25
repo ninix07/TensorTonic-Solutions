@@ -1,35 +1,24 @@
 import numpy as np
 
-def gini_impurity(y_left, y_right):
+def gini_impurity(y_left: list, y_right: list) -> float:
     """
-    Compute weighted Gini impurity for a binary split.
+    Returns the impurity as a float.
     """
     # Write code here
-    right_len= len(y_right)
-    left_len = len(y_left)
-    total_n = right_len +left_len
-    if total_n == 0:
-        return 0.0
+    l= len(y_left)
+    r= len(y_right)
+    n= l+r
+    if n ==0:
+        return 0
+    y_left=  np.asarray(y_left)
     y_right = np.asarray(y_right)
-    y_left = np.asarray(y_left)
-    # compute right gini 
-    def compute_gini(arr):
-        if len(arr) == 0 :
-            return 0 
 
-        _,count = np.unique(arr,return_counts= True)
-        
-        prob = count/np.sum(count)
-        
-        return 1- np.sum(prob **2)
+    _,left_count= np.unique(y_left, return_counts=True)
+    _,right_count = np.unique(y_right, return_counts=True)
 
-    gini_right = compute_gini(y_right)
-    gini_left = compute_gini(y_left)
+    left_prob = left_count/ np.sum(left_count) if l else 0
+    right_prob = right_count/ np.sum(right_count) if r else 0
+    S_l = 1- np.sum(left_prob**2)
+    S_r = 1- np.sum(right_prob**2)
 
-    
-    
-     
-    
-    
-    return  (left_len * gini_left  + right_len *gini_right ) / total_n
-    
+    return (l*S_l/n) + (r*S_r/n)

@@ -174,11 +174,13 @@ This is a good split (significant impurity reduction).
 ## Gini vs. Entropy
 
 **Gini Impurity:**
+
 $$
 \text{Gini} = 1 - \sum_i p_i^2
 $$
 
 **Entropy:**
+
 $$
 H = -\sum_i p_i \log_2(p_i)
 $$
